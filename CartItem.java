@@ -1,0 +1,28 @@
+
+public class CartItem {
+    private FoodItem foodItem;
+    private int quantity;
+
+    public CartItem(FoodItem foodItem, int quantity) {
+        this.foodItem = foodItem;
+        this.quantity = quantity;
+    }
+
+    public FoodItem getFoodItem() {
+        return foodItem;
+    }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public double getTotalPrice() {
+        return foodItem.getPrice() * quantity;
+    }
+
+    @Override
+    public String toString() {
+        return foodItem.getName() + " x " + quantity +
+                " = ₹" + getTotalPrice();
+    }
+}
